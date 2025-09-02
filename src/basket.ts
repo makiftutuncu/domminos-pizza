@@ -1,12 +1,12 @@
-import type {Pizza} from "./models/pizza.ts";
 import {useState} from "react";
+import type {Pizza} from "@/gql/graphql.ts";
 
 export type PizzaInBasket = {
   pizza: Pizza
   count: number
 }
 
-export type BasketState = Record<number, PizzaInBasket>
+export type BasketState = Record<string, PizzaInBasket>
 
 export type UseBasketHook = {
   basket: BasketState

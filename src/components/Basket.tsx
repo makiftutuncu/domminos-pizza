@@ -1,7 +1,7 @@
 import type {FC, JSX} from "react";
 import {formatMoney} from "../money.ts";
-import {Button} from "./Button.tsx";
 import type {BasketState} from "../basket.ts";
+import {Button} from "./ui/button.tsx";
 
 type BasketProps = {
   basket: BasketState
@@ -16,10 +16,10 @@ export const Basket: FC<BasketProps> = ({basket, emptyBasket}): JSX.Element => {
   )
 
   return <div className="flex flex-row gap-4">
-    <Button label="basket-amount" onClick={() => {}}>
+    <Button variant="outline" aria-label="basket-amount" onClick={() => {}}>
       🛒 {formatMoney(total)}
     </Button>
-    <Button label="empty-basket-button" onClick={emptyBasket} disabled={total === 0}>
+    <Button variant="destructive" aria-label="empty-basket-button" onClick={emptyBasket} disabled={total === 0}>
       🗑
     </Button>
   </div>
