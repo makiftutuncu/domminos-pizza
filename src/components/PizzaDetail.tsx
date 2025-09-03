@@ -6,7 +6,7 @@ import {PizzaCount} from "./PizzaCount.tsx";
 import {Error404} from "./Error404.tsx";
 import {Button} from "./ui/button.tsx";
 import type {Pizza} from "@/gql/graphql.ts";
-import {usePizzas} from "@/pizzas.tsx";
+import {usePizzas} from "@/hooks.ts";
 
 export const PizzaDetail: FC = (): JSX.Element => {
   const {pizzas} = usePizzas();
@@ -33,7 +33,7 @@ export const PizzaDetail: FC = (): JSX.Element => {
           <p className="font-bold text-green-800 dark:text-green-300">
             {formatMoney(pizza.price)}
           </p>
-          <PizzaCount pizza={pizza} />
+          <PizzaCount pizzaId={pizza.id} />
         </div>
         <img src={pizza.pictureUrl} alt={`picture of ${pizza.name}`} className="h-128 w-full rounded-md object-cover"/>
         <p className="mt-2 text-gray-600 dark:text-gray-300">{pizza.description}</p>

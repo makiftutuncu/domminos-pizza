@@ -1,10 +1,10 @@
 import {type FC, type JSX} from "react";
-import {useOrders} from "@/orders.ts";
 import {formatMoney} from "@/money.ts";
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card.tsx";
 import {NavLink} from "react-router";
 import {Error404} from "@/components/Error404.tsx";
 import {PageLayout} from "@/components/PageLayout.tsx";
+import {useOrders} from "@/hooks.ts";
 
 export const Orders: FC = (): JSX.Element => {
   const orders = useOrders()

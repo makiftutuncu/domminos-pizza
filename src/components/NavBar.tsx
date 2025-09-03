@@ -1,9 +1,9 @@
 import {type FC, type JSX} from "react";
 import {Basket} from "./Basket.tsx";
-import {useTheme} from "../theme.tsx";
 import {Button} from "./ui/button.tsx";
 import {NavLink} from "react-router";
 import {menu} from "../menu-item.ts";
+import {useTheme} from "@/hooks.ts";
 
 export const NavBar: FC = (): JSX.Element => {
   const {theme, setTheme} = useTheme()

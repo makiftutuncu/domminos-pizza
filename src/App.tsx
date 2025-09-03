@@ -2,12 +2,11 @@ import {Home} from "./components/Home.tsx";
 import {createBrowserRouter, RouterProvider} from "react-router";
 import {About} from "./components/About.tsx";
 import {Error404} from "./components/Error404.tsx";
-import {ThemeProvider} from "./theme.tsx";
 import {PizzaDetail} from "./components/PizzaDetail.tsx";
 import {Orders} from "@/components/Orders.tsx";
 import {CreateOrder} from "@/components/CreateOrder.tsx";
-import {PizzasProvider} from "@/pizzas.tsx";
-import {BasketProvider} from "@/basket.tsx";
+import {ThemeProvider} from "@/providers/ThemeProvider.tsx";
+import {PizzasProvider} from "@/providers/PizzasProvider.tsx";
 
 export const App = () => {
   const router = createBrowserRouter([
@@ -39,9 +38,7 @@ export const App = () => {
 
   return <ThemeProvider>
     <PizzasProvider>
-      <BasketProvider>
-        <RouterProvider router={router} />
-      </BasketProvider>
+      <RouterProvider router={router} />
     </PizzasProvider>
   </ThemeProvider>
 }

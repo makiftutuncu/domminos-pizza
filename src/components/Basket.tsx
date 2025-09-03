@@ -2,15 +2,15 @@ import type {FC, JSX} from "react";
 import {formatMoney} from "../money.ts";
 import {Button} from "./ui/button.tsx";
 import {NavLink} from "react-router";
-import {useBasket} from "@/basket.tsx";
-import {usePizzas} from "@/pizzas.tsx";
+import {usePizzas} from "@/hooks.ts";
+import {useBasket} from "@/use-basket.ts";
 
 export const Basket: FC = (): JSX.Element => {
   const {pizzas} = usePizzas()
-  const {basket, emptyBasket} = useBasket();
+  const basket = useBasket(s => s.basket);
+  const emptyBasket = useBasket(s => s.emptyBasket);
   const total = Object.entries(basket).reduce(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    (sum, [_, pizzaInBasket]) => sum + ((pizzas.find((p) => p.id === pizzaInBasket.pizzaId)?.price ?? 0) * pizzaInBasket.count),
+    (sum, [, pizzaInBasket]) => sum + ((pizzas.find((p) => p.id === pizzaInBasket.pizzaId)?.price ?? 0) * pizzaInBasket.count),
     0
   )
 

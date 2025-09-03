@@ -1,6 +1,6 @@
 import type {FC, JSX, ReactNode} from "react";
-import {useTheme} from "../theme.tsx";
 import {NavBar} from "./NavBar.tsx";
+import {useTheme} from "@/hooks.ts";
 
 type PageLayoutProps = {
   children: ReactNode;

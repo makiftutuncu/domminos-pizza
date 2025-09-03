@@ -1,4 +1,3 @@
-import {useBasket} from "../basket.tsx";
 import {type FC, type JSX} from "react";
 import {formatMoney} from "@/money.ts";
 import {useForm} from "react-hook-form";
@@ -11,8 +10,8 @@ import { z } from 'zod';
 import {Form, FormField, FormItem, FormMessage} from "@/components/ui/form.tsx";
 import {Input} from "@/components/ui/input.tsx";
 import { zodResolver } from '@hookform/resolvers/zod';
-import {useCreateOrder} from "@/create-order.ts";
-import {usePizzas} from "@/pizzas.tsx";
+import {useCreateOrder, usePizzas} from "@/hooks.ts";
+import {useBasket} from "@/use-basket.ts";
 
 const ZodOrderDetails = z.object({
   name: z.string().nonempty({ error: 'Name is required' }).trim(),
@@ -23,7 +22,8 @@ type ZodOrderDetails = z.infer<typeof ZodOrderDetails>;
 
 export const CreateOrder: FC = (): JSX.Element => {
   const {pizzas} = usePizzas()
-  const {basket, emptyBasket} = useBasket()
+  const basket = useBasket(s => s.basket);
+  const emptyBasket = useBasket(s => s.emptyBasket);
   const form = useForm<ZodOrderDetails>({
     resolver: zodResolver(ZodOrderDetails),
     defaultValues: {
@@ -81,7 +81,7 @@ export const CreateOrder: FC = (): JSX.Element => {
                       </NavLink>
                     </CardDescription>
                     <CardAction>
-                      <PizzaCount pizza={pizza} />
+                      <PizzaCount pizzaId={pizza.id} />
                     </CardAction>
                   </CardHeader>
                   <CardContent>

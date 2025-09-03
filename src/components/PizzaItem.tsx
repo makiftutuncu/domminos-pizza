@@ -23,7 +23,7 @@ export const PizzaItem: FC<PizzaProps> = ({pizza}): JSX.Element =>
         </NavLink>
       </CardDescription>
       <CardAction>
-        <PizzaCount pizza={pizza} />
+        <PizzaCount pizzaId={pizza.id} />
       </CardAction>
     </CardHeader>
     <CardContent>
