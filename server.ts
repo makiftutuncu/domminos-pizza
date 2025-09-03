@@ -82,7 +82,7 @@ const server = new ApolloServer({
   resolvers: {
     Query: {
       pizzas: () => pizzas,
-      orders: () => orders,
+      orders: () => orders.reverse(),
     },
     Mutation: {
       createOrder: (

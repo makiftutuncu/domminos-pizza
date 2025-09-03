@@ -1,16 +1,18 @@
-import {useState} from "react";
+import {createContext, type ReactNode, useContext, useState} from "react";
 import type {Pizza, PizzaInBasket} from "@/gql/graphql.ts";
 
 export type BasketState = Record<string, PizzaInBasket>
 
-export type UseBasketHook = {
+export type BasketContextData = {
   basket: BasketState
   addToBasket: (pizza: Pizza) => void
   removeFromBasket: (pizza: Pizza) => void
   emptyBasket: () => void
 }
 
-export const useBasket = (): UseBasketHook => {
+const BasketContext = createContext<BasketContextData | undefined>(undefined)
+
+export const BasketProvider = ({ children }: { children: ReactNode }) => {
   const [basket, setBasket] = useState<BasketState>({});
 
   const addToBasket = (pizza: Pizza): void =>
@@ -34,5 +36,13 @@ export const useBasket = (): UseBasketHook => {
 
   const emptyBasket = (): void => setBasket({})
 
-  return {basket, addToBasket, removeFromBasket, emptyBasket}
+  return <BasketContext.Provider value={{basket, addToBasket, removeFromBasket, emptyBasket}}>
+    {children}
+  </BasketContext.Provider>
+}
+
+export const useBasket = (): BasketContextData => {
+  const ctx = useContext(BasketContext)
+  if (!ctx) throw new Error("useBasket must be used within a BasketProvider");
+  return ctx
 }

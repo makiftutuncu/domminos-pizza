@@ -1,19 +1,13 @@
 import {type FC, type JSX} from "react";
 import {PizzaItem} from "./PizzaItem.tsx";
-import type {BasketState} from "../basket.ts";
-import type {Pizza} from "@/gql/graphql.ts";
+import {usePizzas} from "@/pizzas.tsx";
 
-type PizzaListProps = {
-  pizzas: Pizza[];
-  basket: BasketState
-  addToBasket: (pizza: Pizza) => void
-  removeFromBasket: (pizza: Pizza) => void
-}
+export const PizzaList: FC = (): JSX.Element => {
+  const {pizzas} = usePizzas()
 
-export const PizzaList: FC<PizzaListProps> = ({pizzas, basket, addToBasket, removeFromBasket}): JSX.Element =>
-  <section className="grid grid-cols-3 gap-4 justify-items-center">
+  return <section className="grid grid-cols-3 gap-4 justify-items-center">
     {pizzas.map((pizza) =>
-      <PizzaItem key={pizza.id} pizza={pizza} basket={basket} addToBasket={addToBasket} removeFromBasket={removeFromBasket} />
+      <PizzaItem key={pizza.id} pizza={pizza}/>
     )}
   </section>
-
+}

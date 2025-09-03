@@ -1,16 +1,14 @@
 import type {FC, JSX} from "react";
 import {Button} from "./ui/button.tsx";
-import type {BasketState} from "../basket.ts";
+import {useBasket} from "../basket.tsx";
 import type {Pizza} from "@/gql/graphql.ts";
 
 type PizzaCountProps = {
-  basket: BasketState;
-  pizza: Pizza;
-  addToBasket: (pizza: Pizza) => void;
-  removeFromBasket: (pizza: Pizza) => void;
+  pizza: Pizza
 }
 
-export const PizzaCount: FC<PizzaCountProps> = ({basket, pizza, addToBasket, removeFromBasket}): JSX.Element => {
+export const PizzaCount: FC<PizzaCountProps> = ({pizza}): JSX.Element => {
+  const {basket, addToBasket, removeFromBasket} = useBasket();
   const count = basket[pizza.id]?.count ?? 0;
   if (count === 0) {
     return <Button variant="outline" onClick={() => addToBasket(pizza)}>+ Add to basket</Button>

@@ -1,22 +1,13 @@
 import {type FC, type JSX} from "react";
 import {Basket} from "./Basket.tsx";
-import {type BasketState} from "../basket.ts";
-import type {Theme} from "../theme.ts";
+import {useTheme} from "../theme.tsx";
 import {Button} from "./ui/button.tsx";
-import type {MenuItem} from "../menu-item.ts";
 import {NavLink} from "react-router";
-import type {Pizza} from "@/gql/graphql.ts";
+import {menu} from "../menu-item.ts";
 
-type NavBarProps = {
-  menu: MenuItem[]
-  pizzas: Pizza[]
-  basket: BasketState
-  emptyBasket: () => void
-  theme: Theme,
-  setTheme: (newTheme: Theme) => void
-}
+export const NavBar: FC = (): JSX.Element => {
+  const {theme, setTheme} = useTheme()
 
-export const NavBar: FC<NavBarProps> = ({ menu, pizzas, basket, emptyBasket, theme, setTheme }): JSX.Element => {
   const themeIcon = () => {
     switch (theme) {
       case "light": return "☀";
@@ -49,7 +40,7 @@ export const NavBar: FC<NavBarProps> = ({ menu, pizzas, basket, emptyBasket, the
       )}
     </ul>
     <div className="ml-auto mr-0">
-      <Basket pizzas={pizzas} basket={basket} emptyBasket={emptyBasket}/>
+      <Basket />
     </div>
     <Button variant="secondary" onClick={toggleTheme}>
       {themeIcon()}

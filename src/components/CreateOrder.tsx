@@ -1,5 +1,4 @@
-import {type BasketState} from "../basket.ts";
-import {type Theme} from "../theme.ts";
+import {useBasket} from "../basket.tsx";
 import {type FC, type JSX} from "react";
 import {formatMoney} from "@/money.ts";
 import {useForm} from "react-hook-form";
@@ -7,23 +6,13 @@ import {Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle} f
 import {NavLink, useNavigate} from "react-router";
 import {PageLayout} from "@/components/PageLayout.tsx";
 import {PizzaCount} from "@/components/PizzaCount.tsx";
-import type {Pizza} from "@/gql/graphql.ts";
 import {Button} from "@/components/ui/button.tsx";
 import { z } from 'zod';
 import {Form, FormField, FormItem, FormMessage} from "@/components/ui/form.tsx";
 import {Input} from "@/components/ui/input.tsx";
 import { zodResolver } from '@hookform/resolvers/zod';
 import {useCreateOrder} from "@/create-order.ts";
-
-type CreateOrderProps = {
-  pizzas: Pizza[]
-  basket: BasketState;
-  addToBasket: (pizza: Pizza) => void
-  removeFromBasket: (pizza: Pizza) => void
-  emptyBasket: () => void;
-  theme: Theme;
-  setTheme: (newTheme: Theme) => void;
-}
+import {usePizzas} from "@/pizzas.tsx";
 
 const ZodOrderDetails = z.object({
   name: z.string().nonempty({ error: 'Name is required' }).trim(),
@@ -32,7 +21,9 @@ const ZodOrderDetails = z.object({
 });
 type ZodOrderDetails = z.infer<typeof ZodOrderDetails>;
 
-export const CreateOrder: FC<CreateOrderProps> = ({pizzas, basket, addToBasket, removeFromBasket, emptyBasket, theme, setTheme}): JSX.Element => {
+export const CreateOrder: FC = (): JSX.Element => {
+  const {pizzas} = usePizzas()
+  const {basket, emptyBasket} = useBasket()
   const form = useForm<ZodOrderDetails>({
     resolver: zodResolver(ZodOrderDetails),
     defaultValues: {
@@ -65,7 +56,7 @@ export const CreateOrder: FC<CreateOrderProps> = ({pizzas, basket, addToBasket, 
       )}
     />
 
-  return <PageLayout pizzas={pizzas} basket={basket} emptyBasket={emptyBasket} theme={theme} setTheme={setTheme}>
+  return <PageLayout>
     <Card className="w-3xl">
       <CardHeader>
         <CardTitle className="text-lg font-semibold text-gray-800 dark:text-gray-100">
@@ -90,9 +81,7 @@ export const CreateOrder: FC<CreateOrderProps> = ({pizzas, basket, addToBasket, 
                       </NavLink>
                     </CardDescription>
                     <CardAction>
-                      <PizzaCount basket={basket} pizza={pizza}
-                                  addToBasket={() => addToBasket(pizza)}
-                                  removeFromBasket={() => removeFromBasket(pizza)}/>
+                      <PizzaCount pizza={pizza} />
                     </CardAction>
                   </CardHeader>
                   <CardContent>

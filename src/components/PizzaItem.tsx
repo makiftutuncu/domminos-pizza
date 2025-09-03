@@ -1,6 +1,5 @@
 import type {FC, JSX} from "react";
 import {formatMoney} from "../money.ts";
-import {type BasketState} from "../basket.ts";
 import {Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle} from "./ui/card.tsx";
 import {NavLink} from "react-router";
 import {PizzaCount} from "./PizzaCount.tsx";
@@ -8,12 +7,9 @@ import type {Pizza} from "@/gql/graphql.ts";
 
 type PizzaProps = {
   pizza: Pizza
-  basket: BasketState
-  addToBasket: (pizza: Pizza) => void
-  removeFromBasket: (pizza: Pizza) => void
 }
 
-export const PizzaItem: FC<PizzaProps> = ({pizza, basket, addToBasket, removeFromBasket}): JSX.Element =>
+export const PizzaItem: FC<PizzaProps> = ({pizza}): JSX.Element =>
   <Card className="w-xs">
     <CardHeader>
       <CardTitle className="text-lg font-semibold text-gray-800 dark:text-gray-100">
@@ -27,7 +23,7 @@ export const PizzaItem: FC<PizzaProps> = ({pizza, basket, addToBasket, removeFro
         </NavLink>
       </CardDescription>
       <CardAction>
-        <PizzaCount basket={basket} pizza={pizza} addToBasket={addToBasket} removeFromBasket={removeFromBasket} />
+        <PizzaCount pizza={pizza} />
       </CardAction>
     </CardHeader>
     <CardContent>

@@ -1,6 +1,6 @@
 import {useMutation} from "urql";
 import {graphql} from "@/gql";
-import type {BasketState} from "@/basket.ts";
+import type {BasketState} from "@/basket.tsx";
 import type {OrderDetails} from "@/gql/graphql.ts";
 
 const createOrderMutation = graphql(`
