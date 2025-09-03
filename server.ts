@@ -1,18 +1,6 @@
 import { ApolloServer } from '@apollo/server';
 import { startStandaloneServer } from '@apollo/server/standalone';
-import type {Pizza} from "@/gql/graphql.ts";
-
-interface OrderDetails {
-  address: string;
-  name: string;
-  phone: string;
-}
-
-interface Order {
-  id: number;
-  details: OrderDetails;
-  pizzas: Pizza[];
-}
+import type {Pizza, Order} from "@/gql/graphql.ts";
 
 const pizzas: Pizza[] = [
   {
@@ -63,10 +51,20 @@ const typeDefs = `#graphql
         phone: String!
     }
     
+    input PizzaInBasket {
+      pizzaId: ID!
+      count: Int!
+    }
+    
+    type PizzaInOrder {
+      pizza: Pizza!
+      count: Int!
+    }
+    
     type Order {
         id: ID!
         details: OrderDetails!
-        pizzas: [Pizza!]!
+        pizzas: [PizzaInOrder!]!
     }
 
     type Query {
@@ -75,7 +73,7 @@ const typeDefs = `#graphql
     }
 
     type Mutation {
-        addOrder(address: String!, name: String!, phone: String!, pizzaIds: [ID!]!): Order
+        createOrder(name: String!, address: String!, phone: String!, pizzas: [PizzaInBasket!]!): Order
     }
 `;
 
@@ -87,25 +85,27 @@ const server = new ApolloServer({
       orders: () => orders,
     },
     Mutation: {
-      addOrder: (
+      createOrder: (
         _,
         {
           address,
           name,
           phone,
-          pizzaIds,
-        }: { address: string; name: string; phone: string; pizzaIds: string[] },
+          pizzas: pizzasInBasket,
+        }: { address: string; name: string; phone: string; pizzas: { pizzaId: string, count: number }[] },
       ) => {
         const newOrder: Order = {
-          id: orders.length + 1,
+          id: String(orders.length + 1),
           details: {
             address,
             name,
             phone,
           },
-          pizzas: pizzaIds
-            .map((id) => pizzas.find((pizza) => pizza.id === id))
-            .filter((pizza) => pizza !== undefined),
+          pizzas: pizzasInBasket
+            .map((pizzaInBasket) => ({
+              pizza: pizzas.find((p) => pizzaInBasket.pizzaId === p.id),
+              count: pizzaInBasket.count
+            }))
         };
         orders.push(newOrder);
         return newOrder;

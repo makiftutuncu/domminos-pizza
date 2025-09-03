@@ -1,10 +1,5 @@
 import {useState} from "react";
-import type {Pizza} from "@/gql/graphql.ts";
-
-export type PizzaInBasket = {
-  pizza: Pizza
-  count: number
-}
+import type {Pizza, PizzaInBasket} from "@/gql/graphql.ts";
 
 export type BasketState = Record<string, PizzaInBasket>
 
@@ -21,7 +16,7 @@ export const useBasket = (): UseBasketHook => {
   const addToBasket = (pizza: Pizza): void =>
     setBasket((oldState) => {
       const count = oldState[pizza.id]?.count ?? 0
-      const newPizzaInBasket: PizzaInBasket = { pizza: pizza, count: count + 1 }
+      const newPizzaInBasket: PizzaInBasket = { pizzaId: pizza.id, count: count + 1 }
       return ({...oldState, [pizza.id]: newPizzaInBasket })
     })
 
@@ -33,7 +28,7 @@ export const useBasket = (): UseBasketHook => {
         const { [pizza.id]: _, ...otherPizzasInBasket } = oldState;
         return otherPizzasInBasket;
       }
-      const newPizzaInBasket: PizzaInBasket = { pizza: pizza, count: count - 1 }
+      const newPizzaInBasket: PizzaInBasket = { pizzaId: pizza.id, count: count - 1 }
       return ({...oldState, [pizza.id]: newPizzaInBasket })
     })
 

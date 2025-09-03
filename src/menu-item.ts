@@ -9,6 +9,10 @@ export const menu: MenuItem[] = [
     href: "/",
   },
   {
+    name: "Orders",
+    href: "/orders",
+  },
+  {
     name: "About",
     href: "/about",
   }

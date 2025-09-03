@@ -5,16 +5,18 @@ import type {Theme} from "../theme.ts";
 import {Button} from "./ui/button.tsx";
 import type {MenuItem} from "../menu-item.ts";
 import {NavLink} from "react-router";
+import type {Pizza} from "@/gql/graphql.ts";
 
 type NavBarProps = {
   menu: MenuItem[]
+  pizzas: Pizza[]
   basket: BasketState
   emptyBasket: () => void
   theme: Theme,
   setTheme: (newTheme: Theme) => void
 }
 
-export const NavBar: FC<NavBarProps> = ({ menu, basket, emptyBasket, theme, setTheme }): JSX.Element => {
+export const NavBar: FC<NavBarProps> = ({ menu, pizzas, basket, emptyBasket, theme, setTheme }): JSX.Element => {
   const themeIcon = () => {
     switch (theme) {
       case "light": return "☀";
@@ -47,7 +49,7 @@ export const NavBar: FC<NavBarProps> = ({ menu, basket, emptyBasket, theme, setT
       )}
     </ul>
     <div className="ml-auto mr-0">
-      <Basket basket={basket} emptyBasket={emptyBasket}/>
+      <Basket pizzas={pizzas} basket={basket} emptyBasket={emptyBasket}/>
     </div>
     <Button variant="secondary" onClick={toggleTheme}>
       {themeIcon()}

@@ -14,9 +14,13 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n  mutation CreateOrder($name: String!, $address: String!, $phone: String!, $pizzas: [PizzaInBasket!]!) {\n    createOrder(name: $name, address: $address, phone: $phone, pizzas: $pizzas) {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n": typeof types.CreateOrderDocument,
+    "\n  query orders {\n    orders {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n": typeof types.OrdersDocument,
     "\n  query pizzas {\n    pizzas {\n      id\n      name\n      price\n      description\n      pictureUrl\n    }\n  }\n": typeof types.PizzasDocument,
 };
 const documents: Documents = {
+    "\n  mutation CreateOrder($name: String!, $address: String!, $phone: String!, $pizzas: [PizzaInBasket!]!) {\n    createOrder(name: $name, address: $address, phone: $phone, pizzas: $pizzas) {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n": types.CreateOrderDocument,
+    "\n  query orders {\n    orders {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n": types.OrdersDocument,
     "\n  query pizzas {\n    pizzas {\n      id\n      name\n      price\n      description\n      pictureUrl\n    }\n  }\n": types.PizzasDocument,
 };
 
@@ -34,6 +38,14 @@ const documents: Documents = {
  */
 export function graphql(source: string): unknown;
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation CreateOrder($name: String!, $address: String!, $phone: String!, $pizzas: [PizzaInBasket!]!) {\n    createOrder(name: $name, address: $address, phone: $phone, pizzas: $pizzas) {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation CreateOrder($name: String!, $address: String!, $phone: String!, $pizzas: [PizzaInBasket!]!) {\n    createOrder(name: $name, address: $address, phone: $phone, pizzas: $pizzas) {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query orders {\n    orders {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n"): (typeof documents)["\n  query orders {\n    orders {\n      id\n      details {\n        name\n        address\n        phone\n      }\n      pizzas {\n        pizza {\n          id\n          name\n          price\n          description\n          pictureUrl\n        }\n        count\n      }\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

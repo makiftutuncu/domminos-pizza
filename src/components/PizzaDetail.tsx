@@ -5,13 +5,13 @@ import {PageLayout} from "./PageLayout.tsx";
 import {NavLink, useParams} from "react-router";
 import {formatMoney} from "../money.ts";
 import {PizzaCount} from "./PizzaCount.tsx";
-import {usePizzas} from "../pizzas.ts";
 import {ErrorBoundary} from "react-error-boundary";
 import {Error404} from "./Error404.tsx";
 import {Button} from "./ui/button.tsx";
 import type {Pizza} from "@/gql/graphql.ts";
 
 type PizzaDetailProps = {
+  pizzas: Pizza[]
   basket: BasketState;
   addToBasket: (pizza: Pizza) => void;
   removeFromBasket: (pizza: Pizza) => void;
@@ -20,10 +20,9 @@ type PizzaDetailProps = {
   setTheme: (newTheme: Theme) => void;
 }
 
-export const PizzaDetail: FC<PizzaDetailProps> = ({basket, addToBasket, removeFromBasket, emptyBasket, theme, setTheme}): JSX.Element => {
+export const PizzaDetail: FC<PizzaDetailProps> = ({pizzas, basket, addToBasket, removeFromBasket, emptyBasket, theme, setTheme}): JSX.Element => {
   const params = useParams()
   const id = params["id"]
-  const pizzas = usePizzas()
   const [pizza, setPizza] = useState<Pizza>()
 
   useEffect(() => {
@@ -34,6 +33,7 @@ export const PizzaDetail: FC<PizzaDetailProps> = ({basket, addToBasket, removeFr
 
   if (!pizza) {
     return <Error404
+      pizzas={pizzas}
       error={`Pizza ${id} is not found!`}
       basket={basket}
       emptyBasket={emptyBasket}
@@ -41,7 +41,7 @@ export const PizzaDetail: FC<PizzaDetailProps> = ({basket, addToBasket, removeFr
       setTheme={setTheme} />
   }
 
-  return <PageLayout basket={basket} emptyBasket={emptyBasket} theme={theme} setTheme={setTheme}>
+  return <PageLayout pizzas={pizzas} basket={basket} emptyBasket={emptyBasket} theme={theme} setTheme={setTheme}>
     <ErrorBoundary fallback={<p>Something went wrong</p>}>
       <Suspense fallback={<div>Loading...</div>}>
         <div className="flex flex-col gap-4 mx-16 my-4 items-center">
@@ -57,7 +57,7 @@ export const PizzaDetail: FC<PizzaDetailProps> = ({basket, addToBasket, removeFr
           <img src={pizza.pictureUrl} alt={`picture of ${pizza.name}`} className="h-128 w-full rounded-md object-cover"/>
           <p className="mt-2 text-gray-600 dark:text-gray-300">{pizza.description}</p>
           <NavLink to="/">
-            <Button variant="outline" className="">Go Home 🍕</Button>
+            <Button variant="outline" className="">See the Pizzas 🍕</Button>
           </NavLink>
         </div>
       </Suspense>

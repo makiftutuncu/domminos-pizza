@@ -5,26 +5,39 @@ import {Error404} from "./components/Error404.tsx";
 import {useBasket} from "./basket.ts";
 import {useTheme} from "./theme.ts";
 import {PizzaDetail} from "./components/PizzaDetail.tsx";
-import {cacheExchange, Client, fetchExchange, Provider} from "urql";
-
-const client = new Client({
-  url: 'http://localhost:3000/graphql',
-  exchanges: [cacheExchange, fetchExchange],
-  suspense: true,
-  fetchOptions: {
-    headers: {
-      "Content-Type": "application/json"
-    }
-  }
-})
+import {Orders} from "@/components/Orders.tsx";
+import {CreateOrder} from "@/components/CreateOrder.tsx";
+import {usePizzas} from "@/pizzas.ts";
 
 export const App = () => {
   const {basket, addToBasket, removeFromBasket, emptyBasket} = useBasket();
   const {theme, setTheme} = useTheme();
+  const pizzas = usePizzas()
   const router = createBrowserRouter([
     {
       path: "/",
       element: <Home
+        pizzas={pizzas}
+        basket={basket}
+        addToBasket={addToBasket}
+        removeFromBasket={removeFromBasket}
+        emptyBasket={emptyBasket}
+        theme={theme}
+        setTheme={setTheme} />
+    },
+    {
+      path: "/orders",
+      element: <Orders
+        pizzas={pizzas}
+        basket={basket}
+        emptyBasket={emptyBasket}
+        theme={theme}
+        setTheme={setTheme} />
+    },
+    {
+      path: "/create-order",
+      element: <CreateOrder
+        pizzas={pizzas}
         basket={basket}
         addToBasket={addToBasket}
         removeFromBasket={removeFromBasket}
@@ -35,6 +48,7 @@ export const App = () => {
     {
       path: "/pizzas/:id",
       element: <PizzaDetail
+        pizzas={pizzas}
         basket={basket}
         addToBasket={addToBasket}
         removeFromBasket={removeFromBasket}
@@ -45,6 +59,7 @@ export const App = () => {
     {
       path: "/about",
       element: <About
+        pizzas={pizzas}
         basket={basket}
         emptyBasket={emptyBasket}
         theme={theme}
@@ -53,6 +68,7 @@ export const App = () => {
     {
       path: "*",
       element: <Error404
+        pizzas={pizzas}
         basket={basket}
         emptyBasket={emptyBasket}
         theme={theme}
@@ -60,7 +76,5 @@ export const App = () => {
     }
   ])
 
-  return <Provider value={client}>
-    <RouterProvider router={router} />
-  </Provider>;
+  return <RouterProvider router={router} />
 }

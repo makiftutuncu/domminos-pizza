@@ -1,7 +1,8 @@
 import { useQuery } from "urql";
 import {graphql} from "./gql";
+import {notEmpty} from "@/not-empty.ts";
 
-const PIZZAS = graphql(/* GraphQL */`
+const pizzasQuery = graphql(/* GraphQL */`
   query pizzas {
     pizzas {
       id
@@ -14,15 +15,11 @@ const PIZZAS = graphql(/* GraphQL */`
 `)
 
 export const usePizzas = () => {
-  const [{ data, error }] = useQuery({ query: PIZZAS })
+  const [{ data, error }] = useQuery({ query: pizzasQuery })
 
   if (error) {
     throw error;
   }
 
   return data?.pizzas?.filter(notEmpty) ?? []
-}
-
-function notEmpty<T>(v: T | undefined | null): v is T {
-  return Boolean(v);
 }
